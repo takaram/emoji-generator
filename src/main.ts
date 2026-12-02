@@ -1,3 +1,5 @@
+import Oklume from "oklume";
+import "oklume/style.css";
 import "./style.css";
 
 const input = document.querySelector<HTMLTextAreaElement>("#emoji-text")!;
@@ -10,6 +12,8 @@ const context = canvas.getContext("2d")!;
 context.textAlign = "center";
 context.textBaseline = "middle";
 let renderVersion = 0;
+
+let textColor = "#000";
 
 async function render() {
   const version = ++renderVersion;
@@ -29,6 +33,7 @@ async function render() {
     ? ""
     : "フォントを読み込めなかったため、代替フォントで表示しています。";
   context.font = `${font}, sans-serif`;
+  context.fillStyle = textColor;
 
   const lineGap = 4;
   let blockHeight = 0;
@@ -66,4 +71,27 @@ async function render() {
 
 input.addEventListener("input", render);
 fontOptions.addEventListener("change", render);
-void render();
+const picker = new Oklume("#color-picker", {
+  showFormats: false,
+  onChange({ oklch }) {
+    textColor = oklch;
+    void render();
+  },
+});
+picker.setColor(0, 0, 0);
+
+const sliderLabels = { l: "明るさ", c: "鮮やかさ", h: "色相" };
+for (const [channel, name] of Object.entries(sliderLabels)) {
+  const slider = document.querySelector<HTMLInputElement>(
+    `#color-picker .oklume-slider-${channel}`,
+  )!;
+  const label = slider.parentElement!.querySelector("label")!;
+  slider.id = `emoji-color-${channel}`;
+  label.htmlFor = slider.id;
+  label.firstChild!.textContent = `${name} `;
+}
+
+for (const swatch of document.querySelectorAll("#color-picker .oklume-swatch")) {
+  const name = swatch.getAttribute("aria-label")!;
+  swatch.setAttribute("aria-label", name.replace("Color: ", "色 "));
+}

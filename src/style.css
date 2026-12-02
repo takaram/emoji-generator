@@ -72,6 +72,18 @@ textarea {
   display: none;
 }
 
+#emoji-color {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#emoji-color legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+}
+
 canvas {
   border: 1px solid #aaa;
   border-radius: 4px;

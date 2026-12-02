@@ -9,6 +9,9 @@
         "preview": "vp preview",
         "prepare": "vp config"
     },
+    "dependencies": {
+        "oklume": "^1.0.3"
+    },
     "devDependencies": {
         "typescript": "~7.0.2",
         "vite": "catalog:",
