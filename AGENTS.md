@@ -29,3 +29,23 @@ release. Add a tool name to select part of the graph. For example, run
 - [ ] If setup, runtime, or package-manager behavior looks wrong, run `vp env doctor` and include its output when asking for help.
 
 <!--VITE PLUS END-->
+
+# Slack絵文字ジェネレーター
+
+入力した文字をフォントと文字色に合わせて Canvas に描画し、128 × 128 px の PNG として保存するブラウザーアプリ。Vanilla TypeScript と Vite+ を使い、描画と PNG の生成はブラウザー内で完結する。
+
+## ファイル構成
+
+- `index.html` は日本語の UI、Google Fonts の読み込み、フォント選択肢、Canvas を定義する。
+- `src/main.ts` は入力イベント、フォントの読み込みと代替表示、Canvas 描画、PNG の保存リンクを扱う。文字色の選択には Oklume を使い、その型宣言は `src/oklume.d.ts` に置く。
+- `src/style.css` は画面のレイアウトと見た目を定義する。
+
+## 開発と確認
+
+- `vp install` で依存関係をインストールする。pnpm のバージョンは `package.json`、Vite+ と Vite のバージョンは `pnpm-workspace.yaml` で管理する。
+- `vp dev` で開発サーバーを起動する。
+- `vp check` でフォーマット、lint、型を確認する。
+- `vp run build` で `tsc` による型チェックと本番ビルドを実行する。ビルド結果は `vp preview` で確認できる。
+- 現時点ではテストファイルがなく、共通チェックリストの `vp test` は終了コード 1 を返す。描画や UI を変更した場合は、ブラウザーで複数行入力、フォントと文字色の切り替え、PNG の保存を確認する。
+
+`prepare` は `vp config` を実行する。pre-commit フックは `vp staged` を使い、ステージしたファイルに `vp check --fix` を実行する。
