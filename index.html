@@ -1,13 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>emoji-generator</title>
+    <title>Slack絵文字ジェネレーター</title>
   </head>
   <body>
-    <div id="app"></div>
+    <main>
+      <h1>Slack絵文字ジェネレーター</h1>
+      <label for="emoji-text">絵文字にする文字</label>
+      <textarea id="emoji-text" rows="4" placeholder="ここに入力"></textarea>
+      <canvas width="128" height="128" role="img" aria-label="絵文字のプレビュー"></canvas>
+      <a id="download" download="emoji.png" hidden>PNGを保存</a>
+    </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
