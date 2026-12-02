@@ -30,27 +30,35 @@ async function render() {
     : "フォントを読み込めなかったため、代替フォントで表示しています。";
   context.font = `${font}, sans-serif`;
 
-  const lines = text.split("\n");
-  const lineHeight = 120;
-  const blockHeight = lines.length * lineHeight;
-  let blockWidth = 1;
-  for (const line of lines) {
-    const metrics = context.measureText(line);
-    blockWidth = Math.max(
-      blockWidth,
-      metrics.width,
-      2 * metrics.actualBoundingBoxLeft,
-      2 * metrics.actualBoundingBoxRight,
-    );
-  }
-
-  const scale = Math.min((width - 12) / blockWidth, (height - 12) / blockHeight);
-  context.save();
-  context.translate(width / 2, height / 2);
-  context.scale(scale, scale);
-  lines.forEach((line, index) => {
-    context.fillText(line, 0, (index + 0.5) * lineHeight - blockHeight / 2);
+  const lineGap = 4;
+  let blockHeight = 0;
+  const lines = text.split("\n").map((line) => {
+    const {
+      actualBoundingBoxLeft: left,
+      actualBoundingBoxRight: right,
+      actualBoundingBoxAscent: ascent,
+      actualBoundingBoxDescent: descent,
+    } = context.measureText(line);
+    const lineWidth = left + right;
+    const y = blockHeight + ascent;
+    blockHeight += (lineWidth > 0 ? ascent + descent : 100) + lineGap;
+    return { line, lineWidth, x: (left - right) / 2, y };
   });
+  if (!lines.some(({ lineWidth }) => lineWidth > 0)) return;
+
+  const padding = 3;
+  const scaleY = (height - 2 * padding) / Math.max(1, blockHeight - lineGap);
+  context.save();
+  context.translate(width / 2, padding);
+  context.scale(1, scaleY);
+  for (const { line, lineWidth, x, y } of lines) {
+    if (lineWidth <= 0) continue;
+
+    context.save();
+    context.scale((width - 2 * padding) / lineWidth, 1);
+    context.fillText(line, x, y);
+    context.restore();
+  }
   context.restore();
   download.href = canvas.toDataURL("image/png");
   download.hidden = false;
