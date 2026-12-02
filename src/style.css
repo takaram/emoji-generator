@@ -22,6 +22,56 @@ textarea {
   resize: vertical;
 }
 
+#emoji-font {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#emoji-font legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+}
+
+#emoji-font label {
+  position: relative;
+}
+
+#emoji-font input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+#emoji-font span {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #767676;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#emoji-font input:checked + span {
+  border-color: #174ea6;
+  background: #e8f0fe;
+  color: #174ea6;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+#emoji-font input:focus-visible + span {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+#font-status:empty {
+  display: none;
+}
+
 canvas {
   border: 1px solid #aaa;
   border-radius: 4px;

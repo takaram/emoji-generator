@@ -1,24 +1,36 @@
 import "./style.css";
 
 const input = document.querySelector<HTMLTextAreaElement>("#emoji-text")!;
+const fontOptions = document.querySelector("#emoji-font")!;
+const fontStatus = document.querySelector("#font-status")!;
 const canvas = document.querySelector("canvas")!;
 const download = document.querySelector<HTMLAnchorElement>("#download")!;
 const context = canvas.getContext("2d")!;
 
-context.font = "100px sans-serif";
 context.textAlign = "center";
 context.textBaseline = "middle";
+let renderVersion = 0;
 
-function render() {
+async function render() {
+  const version = ++renderVersion;
+  const text = input.value;
+  const font = fontOptions.querySelector<HTMLInputElement>(":checked")!.value;
   const { width, height } = canvas;
   context.clearRect(0, 0, width, height);
-  download.hidden = !input.value.trim();
-  if (download.hidden) {
-    download.removeAttribute("href");
-    return;
-  }
+  download.hidden = true;
+  download.removeAttribute("href");
+  fontStatus.textContent = "";
+  if (!text.trim()) return;
 
-  const lines = input.value.split("\n");
+  fontStatus.textContent = "フォントを読み込み中…";
+  const faces = await document.fonts.load(font, text).catch(() => []);
+  if (version !== renderVersion) return;
+  fontStatus.textContent = faces.length
+    ? ""
+    : "フォントを読み込めなかったため、代替フォントで表示しています。";
+  context.font = `${font}, sans-serif`;
+
+  const lines = text.split("\n");
   const lineHeight = 120;
   const blockHeight = lines.length * lineHeight;
   let blockWidth = 1;
@@ -41,7 +53,9 @@ function render() {
   });
   context.restore();
   download.href = canvas.toDataURL("image/png");
+  download.hidden = false;
 }
 
 input.addEventListener("input", render);
-render();
+fontOptions.addEventListener("change", render);
+void render();
