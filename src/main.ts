@@ -6,9 +6,27 @@ const input = document.querySelector<HTMLTextAreaElement>("#emoji-text")!;
 const fontOptions = document.querySelector("#emoji-font")!;
 const fontStatus = document.querySelector("#font-status")!;
 const canvas = document.querySelector<HTMLCanvasElement>("#light-preview")!;
-const darkContext = document.querySelector<HTMLCanvasElement>("#dark-preview")!.getContext("2d")!;
+const darkCanvas = document.querySelector<HTMLCanvasElement>("#dark-preview")!;
+const darkContext = darkCanvas.getContext("2d")!;
 const download = document.querySelector<HTMLAnchorElement>("#download")!;
 const context = canvas.getContext("2d")!;
+
+for (const preview of [canvas, darkCanvas]) {
+  preview.addEventListener("dragstart", (event) => {
+    const { dataTransfer } = event;
+    if (download.hidden || !dataTransfer) {
+      event.preventDefault();
+      return;
+    }
+
+    const mimeType = "image/png";
+    const bytes = Uint8Array.from(atob(download.href.split(",")[1]), (byte) => byte.charCodeAt(0));
+    dataTransfer.effectAllowed = "copy";
+    dataTransfer.items.add(new File([bytes], download.download, { type: mimeType }));
+    // Chromium uses DownloadURL for drops onto file managers.
+    dataTransfer.setData("DownloadURL", `${mimeType}:${download.download}:${download.href}`);
+  });
+}
 
 context.textAlign = "center";
 context.textBaseline = "middle";
@@ -27,6 +45,7 @@ async function render() {
   darkContext.clearRect(0, 0, width, height);
   download.hidden = true;
   download.removeAttribute("href");
+  canvas.draggable = darkCanvas.draggable = false;
   fontStatus.textContent = "";
   if (!text.trim()) return;
 
@@ -84,6 +103,7 @@ async function render() {
   darkContext.drawImage(canvas, 0, 0);
   download.href = canvas.toDataURL("image/png");
   download.hidden = false;
+  canvas.draggable = darkCanvas.draggable = true;
 }
 
 input.addEventListener("input", render);
