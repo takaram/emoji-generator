@@ -101,6 +101,8 @@ async function render() {
   }
   context.restore();
   darkContext.drawImage(canvas, 0, 0);
+  const filename = text.trim().replace(/[\p{Cc}<>:"/\\|?*]+/gu, "_");
+  download.download = `${filename}.png`;
   download.href = canvas.toDataURL("image/png");
   download.hidden = false;
   canvas.draggable = darkCanvas.draggable = true;
