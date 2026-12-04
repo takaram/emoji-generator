@@ -18,7 +18,9 @@ let textColor = "#000";
 async function render() {
   const version = ++renderVersion;
   const text = input.value;
-  const font = fontOptions.querySelector<HTMLInputElement>(":checked")!.value;
+  const selectedFont = fontOptions.querySelector<HTMLInputElement>(":checked")!;
+  const fontStyle = `${selectedFont.dataset.weight ?? "700"} 100px`;
+  const families = selectedFont.value.split(", ");
   const { width, height } = canvas;
   context.clearRect(0, 0, width, height);
   download.hidden = true;
@@ -28,17 +30,23 @@ async function render() {
 
   fontStatus.textContent = "フォントを読み込み中…";
   const characters = new Set(text.replace(/[\s\p{Default_Ignorable_Code_Point}]/gu, ""));
-  const faces = await Promise.all(
-    Array.from(characters, (character) => document.fonts.load(font, character)),
+  const coverage = await Promise.all(
+    Array.from(characters, async (character) => {
+      for (const family of families) {
+        const faces = await document.fonts.load(`${fontStyle} ${family}`, character);
+        if (faces.length) return true;
+      }
+      return false;
+    }),
   ).catch(() => null);
   if (version !== renderVersion) return;
   fontStatus.textContent = "";
-  if (!faces) {
+  if (!coverage) {
     fontStatus.textContent = "フォントの読み込みに失敗したため、代替フォントで表示しています。";
-  } else if (faces.some((matches) => matches.length === 0)) {
+  } else if (coverage.includes(false)) {
     fontStatus.textContent = "選択したフォントで表示できない文字は、代替フォントで表示しています。";
   }
-  context.font = `${font}, sans-serif`;
+  context.font = `${fontStyle} ${selectedFont.value}, sans-serif`;
   context.fillStyle = textColor;
 
   const lineGap = 4;

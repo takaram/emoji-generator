@@ -6,7 +6,7 @@
     <title>Slack絵文字ジェネレーター</title>
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@700&family=Zen+Maru+Gothic:wght@700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@700&family=Noto+Sans+KR:wght@700&family=Zen+Maru+Gothic:wght@700&display=swap"
     />
   </head>
   <body>
@@ -24,15 +24,20 @@
           <fieldset id="emoji-font">
             <legend>フォント</legend>
             <label style="font-family: &quot;Noto Sans JP&quot;, sans-serif; font-weight: 700">
-              <input type="radio" name="emoji-font" value='700 100px "Noto Sans JP"' checked />
+              <input
+                type="radio"
+                name="emoji-font"
+                value='"Noto Sans JP", "Noto Sans KR"'
+                checked
+              />
               <span>Noto Sans JP</span>
             </label>
             <label style="font-family: &quot;Zen Maru Gothic&quot;, sans-serif; font-weight: 700">
-              <input type="radio" name="emoji-font" value='700 100px "Zen Maru Gothic"' />
+              <input type="radio" name="emoji-font" value='"Zen Maru Gothic"' />
               <span>Zen Maru Gothic</span>
             </label>
             <label style="font-family: &quot;Dela Gothic One&quot;, sans-serif; font-weight: 400">
-              <input type="radio" name="emoji-font" value='400 100px "Dela Gothic One"' />
+              <input type="radio" name="emoji-font" value='"Dela Gothic One"' data-weight="400" />
               <span>Dela Gothic One</span>
             </label>
           </fieldset>
