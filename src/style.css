@@ -56,6 +56,7 @@ h2 {
 
 .editor {
   display: grid;
+  align-content: start;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
 }
@@ -184,6 +185,41 @@ canvas {
 
 #dark-preview {
   background: #1a1d21;
+}
+
+#font-comparison summary {
+  width: fit-content;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #aaa0be;
+  border-radius: 0.65rem;
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.font-samples,
+#font-comparison .preview-hint {
+  margin-top: 0.75rem;
+}
+
+.font-samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: 0.75rem;
+}
+
+.font-samples:empty,
+.font-samples:not(:empty) + .preview-hint {
+  display: none;
+}
+
+.font-samples figure {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  font-size: 0.875rem;
+  text-align: center;
 }
 
 .preview-hint,

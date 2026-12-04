@@ -4,6 +4,8 @@ import "./style.css";
 
 const input = document.querySelector<HTMLTextAreaElement>("#emoji-text")!;
 const fontOptions = document.querySelector("#emoji-font")!;
+const comparison = document.querySelector<HTMLDetailsElement>("#font-comparison")!;
+const samples = comparison.querySelector(".font-samples")!;
 const fontStatus = document.querySelector("#font-status")!;
 const canvas = document.querySelector<HTMLCanvasElement>("#light-preview")!;
 const darkCanvas = document.querySelector<HTMLCanvasElement>("#dark-preview")!;
@@ -28,8 +30,6 @@ for (const preview of [canvas, darkCanvas]) {
   });
 }
 
-context.textAlign = "center";
-context.textBaseline = "middle";
 let renderVersion = 0;
 
 let textColor = "#000";
@@ -40,9 +40,8 @@ async function render() {
   const selectedFont = fontOptions.querySelector<HTMLInputElement>(":checked")!;
   const fontStyle = `${selectedFont.dataset.weight ?? "700"} 100px`;
   const families = selectedFont.value.split(", ");
-  const { width, height } = canvas;
-  context.clearRect(0, 0, width, height);
-  darkContext.clearRect(0, 0, width, height);
+  context.clearRect(0, 0, canvas.width, canvas.height);
+  darkContext.clearRect(0, 0, darkCanvas.width, darkCanvas.height);
   download.hidden = true;
   download.removeAttribute("href");
   canvas.draggable = darkCanvas.draggable = false;
@@ -67,8 +66,22 @@ async function render() {
   } else if (coverage.includes(false)) {
     fontStatus.textContent = "選択したフォントで表示できない文字は、代替フォントで表示しています。";
   }
-  context.font = `${fontStyle} ${selectedFont.value}, sans-serif`;
-  context.fillStyle = textColor;
+  if (!drawEmoji(context, text, `${fontStyle} ${selectedFont.value}, sans-serif`, textColor))
+    return;
+  darkContext.drawImage(canvas, 0, 0);
+  const filename = text.trim().replace(/[\p{Cc}<>:"/\\|?*]+/gu, "_");
+  download.download = `${filename}.png`;
+  download.href = canvas.toDataURL("image/png");
+  download.hidden = false;
+  canvas.draggable = darkCanvas.draggable = true;
+}
+
+function drawEmoji(context: CanvasRenderingContext2D, text: string, font: string, color: string) {
+  const { width, height } = context.canvas;
+  context.font = font;
+  context.fillStyle = color;
+  context.textAlign = "center";
+  context.textBaseline = "middle";
 
   const lineGap = 4;
   let blockHeight = 0;
@@ -84,7 +97,7 @@ async function render() {
     blockHeight += (lineWidth > 0 ? ascent + descent : 100) + lineGap;
     return { line, lineWidth, x: (left - right) / 2, y };
   });
-  if (!lines.some(({ lineWidth }) => lineWidth > 0)) return;
+  if (!lines.some(({ lineWidth }) => lineWidth > 0)) return false;
 
   const padding = 1;
   const scaleY = (height - 2 * padding) / Math.max(1, blockHeight - lineGap);
@@ -100,14 +113,41 @@ async function render() {
     context.restore();
   }
   context.restore();
-  darkContext.drawImage(canvas, 0, 0);
-  const filename = text.trim().replace(/[\p{Cc}<>:"/\\|?*]+/gu, "_");
-  download.download = `${filename}.png`;
-  download.href = canvas.toDataURL("image/png");
-  download.hidden = false;
-  canvas.draggable = darkCanvas.draggable = true;
+  return true;
 }
 
+function renderComparison() {
+  if (!comparison.open) return;
+  const text = input.value;
+  const color = textColor;
+  samples.replaceChildren();
+  if (!text.trim()) return;
+
+  for (const option of fontOptions.querySelectorAll<HTMLInputElement>("input")) {
+    const sample = document.createElement("figure");
+    const preview = document.createElement("canvas");
+    preview.width = canvas.width;
+    preview.height = canvas.height;
+    preview.setAttribute("aria-hidden", "true");
+    const caption = document.createElement("figcaption");
+    caption.textContent = option.labels?.[0]?.textContent?.trim() ?? option.value;
+    sample.append(preview, caption);
+    samples.append(sample);
+
+    const font = `${option.dataset.weight ?? "700"} 100px ${option.value}, sans-serif`;
+    void document.fonts
+      .load(font, text)
+      .catch(() => [])
+      .then(() => {
+        if (comparison.open && preview.isConnected) {
+          drawEmoji(preview.getContext("2d")!, text, font, color);
+        }
+      });
+  }
+}
+
+comparison.addEventListener("toggle", renderComparison);
+input.addEventListener("input", renderComparison);
 input.addEventListener("input", render);
 fontOptions.addEventListener("change", render);
 const picker = new Oklume("#color-picker", {
@@ -116,6 +156,7 @@ const picker = new Oklume("#color-picker", {
   showFormats: false,
   onChange({ oklch }) {
     textColor = oklch;
+    renderComparison();
     void render();
   },
 });
