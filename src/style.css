@@ -166,17 +166,32 @@ legend {
 
 .preview-stage {
   display: grid;
-  min-height: 16rem;
-  place-items: center;
-  padding: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.preview-mode {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
 }
 
 canvas {
   display: block;
-  width: min(12rem, 100%);
-  outline: 1px solid #8b7ca6;
-  background: conic-gradient(#f0edf7 25%, #fbfaff 0 50%, #f0edf7 0 75%, #fbfaff 0) 0 0 / 24px 24px;
+  box-sizing: border-box;
+  width: min(100%, 9.5rem);
   height: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 0.25rem;
+  background: #fff;
+}
+
+#dark-preview {
+  background: #1a1d21;
 }
 
 .preview-hint,

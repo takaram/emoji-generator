@@ -5,7 +5,8 @@ import "./style.css";
 const input = document.querySelector<HTMLTextAreaElement>("#emoji-text")!;
 const fontOptions = document.querySelector("#emoji-font")!;
 const fontStatus = document.querySelector("#font-status")!;
-const canvas = document.querySelector("canvas")!;
+const canvas = document.querySelector<HTMLCanvasElement>("#light-preview")!;
+const darkContext = document.querySelector<HTMLCanvasElement>("#dark-preview")!.getContext("2d")!;
 const download = document.querySelector<HTMLAnchorElement>("#download")!;
 const context = canvas.getContext("2d")!;
 
@@ -23,6 +24,7 @@ async function render() {
   const families = selectedFont.value.split(", ");
   const { width, height } = canvas;
   context.clearRect(0, 0, width, height);
+  darkContext.clearRect(0, 0, width, height);
   download.hidden = true;
   download.removeAttribute("href");
   fontStatus.textContent = "";
@@ -79,6 +81,7 @@ async function render() {
     context.restore();
   }
   context.restore();
+  darkContext.drawImage(canvas, 0, 0);
   download.href = canvas.toDataURL("image/png");
   download.hidden = false;
 }
