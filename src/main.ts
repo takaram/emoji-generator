@@ -72,13 +72,15 @@ async function render() {
 input.addEventListener("input", render);
 fontOptions.addEventListener("change", render);
 const picker = new Oklume("#color-picker", {
+  palette: [],
+  showPreview: false,
   showFormats: false,
   onChange({ oklch }) {
     textColor = oklch;
     void render();
   },
 });
-picker.setColor(0, 0, 0);
+picker.setColor(0.7, 0.3, 25);
 
 const sliderLabels = { l: "明るさ", c: "鮮やかさ", h: "色相" };
 for (const [channel, name] of Object.entries(sliderLabels)) {
@@ -89,9 +91,4 @@ for (const [channel, name] of Object.entries(sliderLabels)) {
   slider.id = `emoji-color-${channel}`;
   label.htmlFor = slider.id;
   label.firstChild!.textContent = `${name} `;
-}
-
-for (const swatch of document.querySelectorAll("#color-picker .oklume-swatch")) {
-  const name = swatch.getAttribute("aria-label")!;
-  swatch.setAttribute("aria-label", name.replace("Color: ", "色 "));
 }
