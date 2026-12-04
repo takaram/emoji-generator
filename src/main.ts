@@ -27,11 +27,17 @@ async function render() {
   if (!text.trim()) return;
 
   fontStatus.textContent = "フォントを読み込み中…";
-  const faces = await document.fonts.load(font, text).catch(() => []);
+  const characters = new Set(text.replace(/[\s\p{Default_Ignorable_Code_Point}]/gu, ""));
+  const faces = await Promise.all(
+    Array.from(characters, (character) => document.fonts.load(font, character)),
+  ).catch(() => null);
   if (version !== renderVersion) return;
-  fontStatus.textContent = faces.length
-    ? ""
-    : "フォントを読み込めなかったため、代替フォントで表示しています。";
+  fontStatus.textContent = "";
+  if (!faces) {
+    fontStatus.textContent = "フォントの読み込みに失敗したため、代替フォントで表示しています。";
+  } else if (faces.some((matches) => matches.length === 0)) {
+    fontStatus.textContent = "選択したフォントで表示できない文字は、代替フォントで表示しています。";
+  }
   context.font = `${font}, sans-serif`;
   context.fillStyle = textColor;
 
