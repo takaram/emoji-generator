@@ -51,7 +51,7 @@ async function render() {
   });
   if (!lines.some(({ lineWidth }) => lineWidth > 0)) return;
 
-  const padding = 3;
+  const padding = 1;
   const scaleY = (height - 2 * padding) / Math.max(1, blockHeight - lineGap);
   context.save();
   context.translate(width / 2, padding);
