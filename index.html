@@ -11,31 +11,64 @@
   </head>
   <body>
     <main>
-      <h1>Slack絵文字ジェネレーター</h1>
-      <label for="emoji-text">絵文字にする文字</label>
-      <textarea id="emoji-text" rows="4" placeholder="ここに入力"></textarea>
-      <fieldset id="emoji-font">
-        <legend>フォント</legend>
-        <label style="font-family: &quot;Noto Sans JP&quot;, sans-serif; font-weight: 700">
-          <input type="radio" name="emoji-font" value='700 100px "Noto Sans JP"' checked />
-          <span>Noto Sans JP</span>
-        </label>
-        <label style="font-family: &quot;Zen Maru Gothic&quot;, sans-serif; font-weight: 700">
-          <input type="radio" name="emoji-font" value='700 100px "Zen Maru Gothic"' />
-          <span>Zen Maru Gothic</span>
-        </label>
-        <label style="font-family: &quot;Dela Gothic One&quot;, sans-serif; font-weight: 400">
-          <input type="radio" name="emoji-font" value='400 100px "Dela Gothic One"' />
-          <span>Dela Gothic One</span>
-        </label>
-      </fieldset>
-      <fieldset id="emoji-color">
-        <legend>文字色</legend>
-        <div id="color-picker"></div>
-      </fieldset>
-      <div id="font-status" role="status"></div>
-      <canvas width="128" height="128" role="img" aria-label="絵文字のプレビュー"></canvas>
-      <a id="download" download="emoji.png" hidden>PNGを保存</a>
+      <header class="page-header">
+        <h1>Slack絵文字ジェネレーター</h1>
+      </header>
+      <div class="workspace">
+        <section class="panel editor" aria-labelledby="editor-title">
+          <h2 id="editor-title">絵文字を作る</h2>
+          <div class="text-field">
+            <label for="emoji-text">絵文字にする文字</label>
+            <textarea id="emoji-text" rows="2" placeholder="例：了解です！"></textarea>
+          </div>
+          <fieldset id="emoji-font">
+            <legend>フォント</legend>
+            <label style="font-family: &quot;Noto Sans JP&quot;, sans-serif; font-weight: 700">
+              <input type="radio" name="emoji-font" value='700 100px "Noto Sans JP"' checked />
+              <span>Noto Sans JP</span>
+            </label>
+            <label style="font-family: &quot;Zen Maru Gothic&quot;, sans-serif; font-weight: 700">
+              <input type="radio" name="emoji-font" value='700 100px "Zen Maru Gothic"' />
+              <span>Zen Maru Gothic</span>
+            </label>
+            <label style="font-family: &quot;Dela Gothic One&quot;, sans-serif; font-weight: 400">
+              <input type="radio" name="emoji-font" value='400 100px "Dela Gothic One"' />
+              <span>Dela Gothic One</span>
+            </label>
+          </fieldset>
+          <fieldset id="emoji-color">
+            <legend>文字色</legend>
+            <div id="color-picker"></div>
+          </fieldset>
+        </section>
+        <section class="panel preview" aria-labelledby="preview-title">
+          <h2 id="preview-title">プレビュー</h2>
+          <div class="preview-stage">
+            <canvas width="128" height="128" role="img" aria-label="絵文字のプレビュー"></canvas>
+          </div>
+          <div id="font-status" role="status"></div>
+          <a id="download" download="emoji.png" hidden>
+            <!-- Lucide Download, derived from Feather. See ./licenses/lucide-download.txt. -->
+            <svg
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 15V3" />
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <path d="m7 10 5 5 5-5" />
+            </svg>
+            PNGを保存
+          </a>
+          <p class="preview-hint">文字を入力すると、ここに絵文字が表示されます。</p>
+        </section>
+      </div>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

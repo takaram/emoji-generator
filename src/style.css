@@ -1,40 +1,108 @@
-body {
+:root {
+  color-scheme: light;
   font-family: system-ui, sans-serif;
+  color: #211a38;
+  background: #f6f4fc;
+  --accent: #5835ba;
+  --muted: #625b75;
+  --border: #e3ddef;
+}
+
+body {
+  min-height: 100vh;
   margin: 0;
+  background: radial-gradient(ellipse at 50% 0%, #eae1ff, transparent 40rem);
 }
 
 main {
-  display: grid;
-  gap: 12px;
-  max-width: 32rem;
-  margin: 3rem auto;
-  padding: 0 1rem;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 7vw, 5rem) clamp(1rem, 4vw, 2.5rem);
+}
+
+.page-header {
+  margin-bottom: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
 }
 
 h1 {
-  margin: 0 0 0.5rem;
-  font-size: 1.5rem;
+  font-size: clamp(1.65rem, 4.5vw, 2.85rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.panel {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow: 0 12px 36px #38206b0c;
+}
+
+h2 {
+  font-size: 1.125rem;
+}
+
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.text-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.text-field label,
+legend {
+  font-size: 0.875rem;
+  font-weight: 700;
 }
 
 textarea {
+  padding: 0.85rem 1rem;
+  border: 1px solid #aaa0be;
+  border-radius: 0.75rem;
+  background: #faf8fe;
+  color: inherit;
   font: inherit;
-  padding: 0.5rem;
+  line-height: 1.5;
   resize: vertical;
 }
 
-#emoji-font {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+textarea::placeholder {
+  color: var(--muted);
+}
+
+fieldset {
   min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
 }
 
-#emoji-font legend {
-  margin-bottom: 0.5rem;
+legend {
+  margin-bottom: 0.7rem;
   padding: 0;
+}
+
+#emoji-font {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 #emoji-font label {
@@ -50,49 +118,94 @@ textarea {
 
 #emoji-font span {
   display: block;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid #767676;
-  border-radius: 4px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #aaa0be;
+  border-radius: 0.65rem;
+  font-size: 0.875rem;
   cursor: pointer;
 }
 
+#emoji-font span:hover,
 #emoji-font input:checked + span {
-  border-color: #174ea6;
-  background: #e8f0fe;
-  color: #174ea6;
+  border-color: var(--accent);
+  background: #efe8ff;
+  color: var(--accent);
+}
+
+#emoji-font input:checked + span {
   box-shadow: inset 0 0 0 1px currentColor;
 }
 
+:focus-visible,
 #emoji-font input:focus-visible + span {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
-#font-status:empty {
+#color-picker {
+  --oklume-bg: #faf8fe;
+  --oklume-border: var(--border);
+  --oklume-text: #211a38;
+  --oklume-text-muted: var(--muted);
+  --oklume-accent: var(--accent);
+  --oklume-max-width: 100%;
+  --oklume-radius: 0.75rem;
+}
+
+#color-picker .oklume-palette,
+#font-status:empty,
+#download:not([hidden]) + .preview-hint {
   display: none;
 }
 
-#emoji-color {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
+.preview {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
 }
 
-#emoji-color legend {
-  margin-bottom: 0.5rem;
-  padding: 0;
-}
-
-#color-picker .oklume-palette {
-  display: none;
+.preview-stage {
+  display: grid;
+  min-height: 16rem;
+  place-items: center;
+  padding: 0.75rem;
 }
 
 canvas {
-  border: 1px solid #aaa;
-  border-radius: 4px;
+  display: block;
+  width: min(12rem, 100%);
+  outline: 1px solid #8b7ca6;
+  background: conic-gradient(#f0edf7 25%, #fbfaff 0 50%, #f0edf7 0 75%, #fbfaff 0) 0 0 / 24px 24px;
+  height: auto;
 }
 
-a {
-  justify-self: start;
+.preview-hint,
+#font-status {
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+#download:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+#download:hover {
+  background: #442595;
+}
+
+@media (max-width: 49rem) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
