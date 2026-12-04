@@ -57,26 +57,20 @@
         <section class="panel preview" aria-labelledby="preview-title">
           <h2 id="preview-title">プレビュー</h2>
           <div class="preview-stage">
-            <div class="preview-mode">
-              <span id="light-mode-label">ライトモード</span>
-              <canvas
-                id="light-preview"
-                width="128"
-                height="128"
-                role="img"
-                aria-labelledby="preview-title light-mode-label"
-              ></canvas>
-            </div>
-            <div class="preview-mode">
-              <span id="dark-mode-label">ダークモード</span>
-              <canvas
-                id="dark-preview"
-                width="128"
-                height="128"
-                role="img"
-                aria-labelledby="preview-title dark-mode-label"
-              ></canvas>
-            </div>
+            <canvas
+              id="light-preview"
+              width="128"
+              height="128"
+              role="img"
+              aria-label="ライト背景での絵文字プレビュー"
+            ></canvas>
+            <canvas
+              id="dark-preview"
+              width="128"
+              height="128"
+              role="img"
+              aria-label="ダーク背景での絵文字プレビュー"
+            ></canvas>
           </div>
           <div id="font-status" role="status"></div>
           <a id="download" download="emoji.png" hidden>
