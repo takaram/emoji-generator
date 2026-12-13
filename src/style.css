@@ -1,6 +1,7 @@
 :root {
   color-scheme: light;
   font-family: system-ui, sans-serif;
+  text-autospace: normal;
   color: #211a38;
   background: #f6f4fc;
   --accent: #5835ba;
