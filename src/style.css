@@ -209,6 +209,8 @@ canvas {
 }
 
 .color-history-button svg {
+  width: 1rem;
+  height: 1rem;
   vertical-align: -0.2em;
 }
 
@@ -265,6 +267,11 @@ canvas {
 
 #download:hover {
   background: #442595;
+}
+
+#download svg {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 @media (max-width: 49rem) {

@@ -1,6 +1,9 @@
+import { createIcons, Download, Redo2, Undo2 } from "lucide";
 import Oklume from "oklume";
 import "oklume/style.css";
 import "./style.css";
+
+createIcons({ icons: { Download, Redo2, Undo2 } });
 
 const input = document.querySelector<HTMLTextAreaElement>("#emoji-text")!;
 const fontOptions = document.querySelector("#emoji-font")!;

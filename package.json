@@ -10,6 +10,7 @@
         "prepare": "vp config"
     },
     "dependencies": {
+        "lucide": "^1.91.0",
         "oklume": "^1.0.3"
     },
     "devDependencies": {
