@@ -197,6 +197,26 @@ canvas {
   cursor: pointer;
 }
 
+.color-history-button {
+  display: inline-block;
+  margin-inline-start: 0.5rem;
+  padding: 0.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.color-history-button svg {
+  vertical-align: -0.2em;
+}
+
+.color-history-button:disabled {
+  color: #a39baf;
+  cursor: default;
+}
+
 .font-samples,
 #font-comparison .preview-hint {
   margin-top: 0.75rem;

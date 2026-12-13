@@ -160,10 +160,38 @@ const picker = new Oklume("#color-picker", {
     void render();
   },
 });
-picker.setColor(0.7, 0.3, 25);
+type Color = [lightness: number, chroma: number, hue: number];
+const colorHistory: Color[] = [];
+const redoHistory: Color[] = [];
+let committedColor: Color = [0.7, 0.3, 25];
+picker.setColor(...committedColor);
 
-const sliderLabels = { l: "明るさ", c: "鮮やかさ", h: "色相" };
-for (const [channel, name] of Object.entries(sliderLabels)) {
+const undoColor = document.querySelector<HTMLButtonElement>("#undo-color")!;
+const redoColor = document.querySelector<HTMLButtonElement>("#redo-color")!;
+
+function updateHistoryButtons() {
+  undoColor.disabled = colorHistory.length === 0;
+  redoColor.disabled = redoHistory.length === 0;
+}
+
+function restoreColor(from: Color[], to: Color[]) {
+  const color = from.pop();
+  if (!color) return;
+  to.push(committedColor);
+  committedColor = color;
+  picker.setColor(...committedColor);
+  updateHistoryButtons();
+}
+
+undoColor.addEventListener("click", () => restoreColor(colorHistory, redoHistory));
+redoColor.addEventListener("click", () => restoreColor(redoHistory, colorHistory));
+
+const sliderLabels = [
+  ["l", "明るさ"],
+  ["c", "鮮やかさ"],
+  ["h", "色相"],
+];
+for (const [index, [channel, name]] of sliderLabels.entries()) {
   const slider = document.querySelector<HTMLInputElement>(
     `#color-picker .oklume-slider-${channel}`,
   )!;
@@ -171,4 +199,14 @@ for (const [channel, name] of Object.entries(sliderLabels)) {
   slider.id = `emoji-color-${channel}`;
   label.htmlFor = slider.id;
   label.firstChild!.textContent = `${name} `;
+  slider.addEventListener("change", () => {
+    const value = slider.valueAsNumber;
+    const nextValue = channel === "l" ? value / 100 : channel === "h" ? value % 360 : value;
+    if (nextValue === committedColor[index]) return;
+    colorHistory.push(committedColor);
+    committedColor = [...committedColor];
+    committedColor[index] = nextValue;
+    redoHistory.length = 0;
+    updateHistoryButtons();
+  });
 }

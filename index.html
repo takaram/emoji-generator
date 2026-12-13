@@ -49,8 +49,52 @@
               <span>M PLUS Rounded 1c Black</span>
             </label>
           </fieldset>
-          <fieldset id="emoji-color">
-            <legend>文字色</legend>
+          <fieldset id="emoji-color" aria-labelledby="emoji-color-label">
+            <legend>
+              <span id="emoji-color-label">文字色</span>
+              <button
+                id="undo-color"
+                class="color-history-button"
+                type="button"
+                aria-label="前の色に戻す"
+                disabled
+              >
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M6 3 3 6l3 3M3 6h6a3.5 3.5 0 0 1 0 7H7" />
+                </svg>
+              </button>
+              <button
+                id="redo-color"
+                class="color-history-button"
+                type="button"
+                aria-label="色の変更をやり直す"
+                disabled
+              >
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M10 3 13 6l-3 3M13 6H7a3.5 3.5 0 0 0 0 7h2" />
+                </svg>
+              </button>
+            </legend>
             <div id="color-picker"></div>
           </fieldset>
         </section>
