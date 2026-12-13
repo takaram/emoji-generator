@@ -1,6 +1,7 @@
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
+  build: { license: { fileName: "licenses.md" } },
   staged: {
     "*": "vp check --fix",
   },
